@@ -5,8 +5,9 @@ function App() {
   const [filename, setFilename] = useState('');
   const [query, setQuery] = useState('');
   const [genStatus, setGenStatus] = useState('');
+  const [docType, setDocType] = useState('');
+  const [aiPreview, setAiPreview] = useState('');
 
-  // Кнопка для тестового документа
   const handleCreateDoc = async () => {
     setStatus('Создание документа...');
     try {
@@ -26,13 +27,14 @@ function App() {
     }
   };
 
-  // Кнопка для генерации по запросу
   const handleGenerate = async () => {
     if (!query.trim()) {
       setGenStatus('Введите запрос');
       return;
     }
     setGenStatus('Генерация...');
+    setDocType('');
+    setAiPreview('');
     try {
       const response = await fetch('http://localhost:5000/api/generate_doc', {
         method: 'POST',
@@ -42,6 +44,10 @@ function App() {
       const data = await response.json();
       if (data.status === 'ok') {
         setGenStatus('Документ создан: ' + data.filename);
+        setDocType('Тип: ' + data.type);
+        if (data.ai_text_preview) {
+          setAiPreview('Превью текста: ' + data.ai_text_preview);
+        }
       } else {
         setGenStatus('Ошибка: ' + data.message);
       }
@@ -69,14 +75,16 @@ function App() {
           type="text" 
           value={query} 
           onChange={(e) => setQuery(e.target.value)} 
-          placeholder="Введите запрос, например: докладная на командировку..."
+          placeholder="Например: докладная на командировку в Москву..."
           style={{ padding: '8px', width: '70%', marginRight: '10px' }}
         />
         <button onClick={handleGenerate} style={{ padding: '10px 20px' }}>
-          Сгенерировать документ
+          Сгенерировать
         </button>
       </div>
       {genStatus && <p><strong>Результат:</strong> {genStatus}</p>}
+      {docType && <p><strong>{docType}</strong></p>}
+      {aiPreview && <p><strong>{aiPreview}</strong></p>}
     </div>
   );
 }
