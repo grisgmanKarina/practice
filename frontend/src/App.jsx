@@ -1,122 +1,84 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState } from 'react';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [status, setStatus] = useState('');
+  const [filename, setFilename] = useState('');
+  const [query, setQuery] = useState('');
+  const [genStatus, setGenStatus] = useState('');
+
+  // Кнопка для тестового документа
+  const handleCreateDoc = async () => {
+    setStatus('Создание документа...');
+    try {
+      const response = await fetch('http://localhost:5000/api/create_test_doc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await response.json();
+      if (data.status === 'ok') {
+        setStatus('Документ создан!');
+        setFilename(data.filename);
+      } else {
+        setStatus('Ошибка: ' + data.message);
+      }
+    } catch (error) {
+      setStatus('Ошибка сети: ' + error.message);
+    }
+  };
+
+  // Кнопка для генерации по запросу
+  const handleGenerate = async () => {
+    if (!query.trim()) {
+      setGenStatus('Введите запрос');
+      return;
+    }
+    setGenStatus('Генерация...');
+    try {
+      const response = await fetch('http://localhost:5000/api/generate_doc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query })
+      });
+      const data = await response.json();
+      if (data.status === 'ok') {
+        setGenStatus('Документ создан: ' + data.filename);
+      } else {
+        setGenStatus('Ошибка: ' + data.message);
+      }
+    } catch (error) {
+      setGenStatus('Ошибка сети: ' + error.message);
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+    <div style={{ padding: '20px', fontFamily: 'Arial', maxWidth: '600px', margin: '0 auto' }}>
+      <h1>AI Агент для документов</h1>
+      
+      <hr />
+      <h3>Тестовое создание</h3>
+      <button onClick={handleCreateDoc} style={{ padding: '10px 20px', fontSize: '16px' }}>
+        Создать тестовый документ
+      </button>
+      {status && <p><strong>Статус:</strong> {status}</p>}
+      {filename && <p><strong>Файл:</strong> {filename}</p>}
+
+      <hr />
+      <h3>Генерация по запросу</h3>
+      <div>
+        <input 
+          type="text" 
+          value={query} 
+          onChange={(e) => setQuery(e.target.value)} 
+          placeholder="Введите запрос, например: докладная на командировку..."
+          style={{ padding: '8px', width: '70%', marginRight: '10px' }}
+        />
+        <button onClick={handleGenerate} style={{ padding: '10px 20px' }}>
+          Сгенерировать документ
         </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      </div>
+      {genStatus && <p><strong>Результат:</strong> {genStatus}</p>}
+    </div>
+  );
 }
 
-export default App
+export default App;
