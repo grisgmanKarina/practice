@@ -100,5 +100,175 @@
     "query": "докладная на коммандировку с 7 по 12 июля",
     "type": "report",
     "created_at": "2026-07-06T15:55:23.013325"
+  },
+  {
+    "filename": "report_20260725_010506.docx",
+    "doc_type": "report",
+    "data": {
+      "recipient": "Руководителю отдела",
+      "dates": "с 7 по 12 июля",
+      "fullname": "Петров П.П."
+    },
+    "created_at": "2026-07-25T01:05:06.034113"
+  },
+  {
+    "filename": "general_20260725_010610.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "Служебная записка",
+      "fullname": "Гришман К.А."
+    },
+    "created_at": "2026-07-25T01:06:10.036854"
+  },
+  {
+    "filename": "general_20260725_011739.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "докладная на командировку в москву",
+      "fullname": "гришман к.а."
+    },
+    "created_at": "2026-07-25T01:17:39.180467"
+  },
+  {
+    "filename": "general_20260725_012017.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "Служебная записка",
+      "fullname": "Сидоров С.С."
+    },
+    "created_at": "2026-07-25T01:20:17.169722"
+  },
+  {
+    "filename": "general_20260725_012100.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "Отчет",
+      "fullname": "Иванов И.И."
+    },
+    "created_at": "2026-07-25T01:21:00.468650"
+  },
+  {
+    "filename": "general_20260725_012226.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "Отчет",
+      "fullname": "Иванов И.И."
+    },
+    "created_at": "2026-07-25T01:22:26.338871"
+  },
+  {
+    "filename": "general_20260725_012414.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "докладная",
+      "fullname": "Сидоров С.С."
+    },
+    "created_at": "2026-07-25T01:24:14.236866"
+  },
+  {
+    "filename": "general_20260725_013615.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "докладная",
+      "fullname": "Сидоров С.С."
+    },
+    "created_at": "2026-07-25T01:36:15.549824"
+  },
+  {
+    "filename": "report_20260725_020410.docx",
+    "doc_type": "report",
+    "data": {
+      "recipient": "Директору",
+      "dates": "с 7 по 12 июля",
+      "fullname": "Петров П.П."
+    },
+    "created_at": "2026-07-25T02:04:10.878220"
+  },
+  {
+    "filename": "general_20260725_020440.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "Аналитическая записка",
+      "fullname": "Иванов И.И."
+    },
+    "created_at": "2026-07-25T02:04:40.804509"
+  },
+  {
+    "filename": "general_20260725_020515.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "Служебная записка",
+      "fullname": "Сидоров С.С."
+    },
+    "created_at": "2026-07-25T02:05:15.201381"
+  },
+  {
+    "filename": "general_20260725_023402.docx",
+    "doc_type": "general",
+    "data": {
+      "title": "Аналитическая записка",
+      "fullname": "Иванов И.И."
+    },
+    "created_at": "2026-07-25T02:34:02.824722"
+  },
+  {
+    "filename": "report_20260831_195612.docx",
+    "doc_type": "report",
+    "data": {
+      "recipient": "Руководителю отдела",
+      "dates": "с 1 по 15 сентября",
+      "fullname": "Иванов И.И."
+    },
+    "created_at": "2026-08-31T19:56:12.614913"
+  },
+  {
+    "filename": "report_20260831_200734.docx",
+    "doc_type": "report",
+    "data": {
+      "recipient": "Руководителю отдела",
+      "dates": "с 7",
+      "fullname": "Петров П.П."
+    },
+    "created_at": "2026-08-31T20:08:38.685236"
+  },
+  {
+    "filename": "report_20260831_201604.docx",
+    "doc_type": "report",
+    "data": {
+      "recipient": "Руководителю отдела",
+      "dates": "с 1 по 5 июля",
+      "fullname": "Иванов И.И."
+    },
+    "created_at": "2026-08-31T20:17:09.154934"
+  },
+  {
+    "filename": "report_20260831_202022.docx",
+    "doc_type": "report",
+    "data": {
+      "recipient": "директора",
+      "dates": "7.07.2027",
+      "fullname": "Петров П.П."
+    },
+    "created_at": "2026-08-31T20:26:32.465418"
+  },
+  {
+    "filename": "report_20260831_202857.docx",
+    "doc_type": "report",
+    "data": {
+      "recipient": "Директору",
+      "dates": "с 1 по 15 сентября 2026 года",
+      "fullname": "Гришман К.А."
+    },
+    "created_at": "2026-08-31T20:28:57.163945"
+  },
+  {
+    "filename": "report_20260901_001348.docx",
+    "doc_type": "report",
+    "data": {
+      "recipient": "Руководителю отдела",
+      "dates": "с 1 сентября 2026 года",
+      "fullname": "Гришман К.А."
+    },
+    "created_at": "2026-09-01T00:16:09.478189"
   }
 ]
